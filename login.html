@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Elarisse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-circle"><span class="logo-letter">E</span><span class="logo-text">ELARISSE</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="auth-page">
+    <div class="auth-card">
+      <h1>Welcome Back</h1>
+      <p class="auth-sub">Sign in to your Elarisse account</p>
+
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active">
+        <label>Email <input type="email" required placeholder="you@email.com" /></label>
+        <label>Password <input type="password" required placeholder="••••••••" /></label>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+
+      <form id="signupForm" class="auth-form">
+        <label>Full Name <input type="text" required /></label>
+        <label>Email <input type="email" required /></label>
+        <label>Password <input type="password" required minlength="6" /></label>
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+
+      <p class="auth-msg" id="authMsg"></p>
+    </div>
+  </section>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

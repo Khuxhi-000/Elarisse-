@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — Elarisse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/payment.css" />
+</head>
+<body>
+
+    
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <div class="logo-circle"><span class="logo-letter">E</span><span class="logo-text">ELARISSE</span></div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            <li><a href="products.html" class="nav-link">Products</a></li>
+            <li class="dropdown">
+            <a href="#" class="nav-link">Shop By ▾</a>
+                <div class="dropdown-menu">
+                <div class="dropdown-col">
+                    <h4>Skin Type</h4>
+                    <a href="products.html?skinType=oily">Oily Skin</a>
+                    <a href="products.html?skinType=dry">Dry Skin</a>
+                    <a href="products.html?skinType=combination">Combination Skin</a>
+                    <a href="products.html?skinType=normal">Normal Skin</a>
+                </div>
+                <div class="dropdown-col">
+                    <h4>Product Type</h4>
+                    <a href="products.html?category=face-wash">Face Washes</a>
+                    <a href="products.html?category=sunscreen">Sunscreens</a>
+                    <a href="products.html?category=mask">Face Masks</a>
+                    <a href="products.html?category=serum">Serums</a>
+                    <a></a>
+                </div>
+            </div>
+            </li>
+        </ul>
+        <div class="nav-actions">
+            <a href="account.html" class="icon-btn" aria-label="My Account">👤</a>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+        </div>
+    </nav>
+
+    
+    <section class="checkout-page">
+        <div class="checkout-grid">
+
+        
+        <div class="summary-panel">
+            <h2 class="summary-title">Order Summary</h2>
+
+            <div class="summary-items" id="summaryItems">
+            <!-- Populated by JS from cart -->
+            </div>
+
+            <div class="summary-totals">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summarySubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span class="free-tag">Free</span>
+            </div>
+            <div class="summary-row summary-total-row">
+                <span>Total</span>
+                <span id="summaryTotal">₹0</span>
+            </div>
+            </div>
+
+            <div class="trust-badges">
+            <div class="trust-badge">🔒 Secure Payment</div>
+            <div class="trust-badge">🚚 Free Shipping</div>
+            <div class="trust-badge">↩ Easy Returns</div>
+            </div>
+        </div>
+
+        
+        <div class="form-panel">
+            <h1 class="form-title">Complete Your Order</h1>
+            <p class="form-sub">Enter your delivery details below</p>
+
+            <div class="form-section">
+            <h3 class="form-section-label">Delivery Details</h3>
+
+            <div class="field-group">
+                <label for="checkoutName">Full Name</label>
+                <input id="checkoutName" type="text" placeholder="Your full name" autocomplete="name" />
+            </div>
+
+            <div class="field-group">
+                <label for="checkoutAddress">Street Address</label>
+                <input id="checkoutAddress" type="text" placeholder="House / flat, street name" autocomplete="street-address" />
+            </div>
+
+            <div class="field-row">
+                <div class="field-group">
+                <label for="checkoutCity">City</label>
+                <input id="checkoutCity" type="text" placeholder="City" autocomplete="address-level2" />
+            </div>
+            <div class="field-group">
+                <label for="checkoutPincode">Pincode</label>
+                <input id="checkoutPincode" type="text" placeholder="PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code" />
+            </div>
+            </div>
+
+            <div class="field-group">
+                <label for="checkoutPhone">Phone Number</label>
+                <input id="checkoutPhone" type="tel" placeholder="+91 12345 67890" inputmode="tel" autocomplete="tel" />
+            </div>
+            </div>
+
+            <button class="btn-pay" onclick="placeOrder()">Place Order</button>
+            <p class="secure-note">🔒 256-bit SSL encryption · Your data is safe</p>
+        </div>
+
+        </div>
+    </section>
+
+    <script src="js/payment.js"></script>
+</body>
+</html>

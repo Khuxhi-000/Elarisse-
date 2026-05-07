@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account — Elarisse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+
+        .account-page {
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+    
+    .account-topbar {
+      background: var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+    }
+    .topbar-title {
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .topbar-icons { display: flex; gap: 0.75rem; }
+    .topbar-icons a,
+    .topbar-icons button {
+      color: var(--cream); font-size: 1.2rem;
+      background: none; border: none; cursor: pointer;
+      text-decoration: none; display: flex; align-items: center;
+    }
+
+    
+    .profile-card {
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .profile-card:hover { background: #fafafa; }
+    .profile-left { display: flex; align-items: center; gap: 1rem; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--burgundy);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; color: var(--cream); font-weight: 700; flex-shrink: 0;
+    }
+    .profile-info .username { font-weight: 600; font-size: 1.05rem; color: #222; }
+    .profile-info .profile-sub { font-size: 0.8rem; color: #888; margin-top: 0.15rem; }
+    .chevron { color: #aaa; font-size: 1.1rem; }
+
+  
+    .quick-actions {
+      background: var(--white);
+      display: flex; padding: 0.5rem 0; margin-bottom: 0.5rem;
+    }
+    .quick-btn {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 0.4rem; padding: 0.85rem 0.5rem;
+      cursor: pointer; transition: background 0.2s;
+      background: none; border: none; font-family: inherit;
+      text-decoration: none; color: inherit;
+      border-right: 1px solid #f0f0f0;
+    }
+    .quick-btn:last-child { border-right: none; }
+    .quick-btn:hover { background: #fdf5ec; }
+    .quick-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .qi-purple { background: #ede7f6; }
+    .qi-pink   { background: #fce4ec; }
+    .qi-gold   { background: #fff8e1; }
+    .qi-green  { background: #e8f5e9; }
+    .quick-label { font-size: 0.76rem; color: #444; font-weight: 500; text-align: center; }
+
+    
+    .acc-group { background: var(--white); margin-bottom: 0.5rem; }
+    .acc-group-title {
+      font-size: 0.78rem; font-weight: 700; color: #888;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      padding: 0.85rem 1.25rem 0.4rem;
+    }
+    .acc-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid #f3f3f3;
+      cursor: pointer; transition: background 0.15s;
+      text-decoration: none; color: inherit;
+    }
+    .acc-row:first-of-type { border-top: none; }
+    .acc-row:hover { background: #fafafa; }
+    .acc-row-left { display: flex; align-items: center; gap: 0.9rem; }
+    .row-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .bg-blue   { background: #e3f2fd; }
+    .bg-green  { background: #e8f5e9; }
+    .bg-orange { background: #fff3e0; }
+    .bg-red    { background: #fce4ec; }
+    .bg-purple { background: #f3e5f5; }
+    .bg-teal   { background: #e0f2f1; }
+    .bg-gold   { background: #fff8e1; }
+    .bg-pink   { background: #fce4ec; }
+    .bg-indigo { background: #e8eaf6; }
+    .row-text  { font-size: 0.92rem; color: #222; font-weight: 500; }
+    .row-sub   { font-size: 0.76rem; color: #888; margin-top: 0.1rem; }
+    .row-right { display: flex; align-items: center; gap: 0.5rem; }
+    .row-badge {
+      font-size: 0.68rem; font-weight: 700;
+      padding: 0.18rem 0.55rem; border-radius: 20px;
+    }
+    .badge-maroon { background: #fce4ec; color: var(--burgundy); }
+    .badge-new    { background: #e8f5e9; color: #2e7d32; }
+    .row-chevron  { color: #bbb; font-size: 0.95rem; }
+
+   
+    .panel-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45); z-index: 200;
+    }
+    .panel-overlay.open { display: block; }
+    .side-panel {
+      position: fixed; top: 0; right: -100%;
+      width: min(400px, 100%); height: 100%;
+      background: var(--white); z-index: 201;
+      display: flex; flex-direction: column;
+      transition: right 0.3s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+    }
+    .side-panel.open { right: 0; }
+    .panel-header {
+      background: var(--burgundy);
+      padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem; flex-shrink: 0;
+    }
+    .panel-back {
+      color: var(--cream); font-size: 1.3rem;
+      background: none; border: none; cursor: pointer;
+    }
+    .panel-title {
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; letter-spacing: 1px;
+    }
+    .panel-body { padding: 1.5rem 1.25rem; flex: 1; }
+
+    
+    .info-row {
+      display: flex; flex-direction: column;
+      padding: 0.85rem 0; border-bottom: 1px solid #f3f3f3;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label {
+      font-size: 0.72rem; font-weight: 700; color: #999;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem;
+    }
+    .info-value { font-size: 0.97rem; color: #222; font-weight: 500; }
+
+    
+    .edit-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .edit-group label {
+      font-size: 0.72rem; font-weight: 700; color: #999;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .edit-group input,
+    .edit-group select,
+    .edit-group textarea {
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #e0e0e0; border-radius: 8px;
+      font-family: inherit; font-size: 0.93rem; color: #222;
+      background: #fafafa; transition: border-color 0.2s;
+    }
+    .edit-group input:focus,
+    .edit-group select:focus { outline: none; border-color: var(--burgundy); background: #fff; }
+
+    .save-btn {
+      width: 100%; background: var(--burgundy); color: var(--cream);
+      padding: 0.85rem; border: none; border-radius: 30px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; margin-top: 0.5rem; letter-spacing: 0.5px;
+      transition: background 0.2s; display: block;
+    }
+    .save-btn:hover { background: var(--burgundy-light); }
+    .save-btn.secondary { background: #eee; color: #555; }
+    .save-btn.secondary:hover { background: #ddd; }
+    .save-btn.outline { background: var(--cream-dark); color: var(--burgundy); }
+
+    
+    .signout-btn {
+      background: var(--white); margin: 0.5rem 0;
+      padding: 1rem 1.25rem; width: 100%; text-align: left;
+      border: none; cursor: pointer; font-family: inherit;
+      font-size: 0.95rem; font-weight: 600; color: #c0392b;
+      display: flex; align-items: center; gap: 0.75rem;
+      transition: background 0.15s;
+    }
+    .signout-btn:hover { background: #fff5f5; }
+
+    
+    .info-panel-icon {
+      font-size: 2.5rem; text-align: center; margin-bottom: 1rem;
+    }
+    .info-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 700; color: var(--burgundy);
+      margin-bottom: 0.75rem;
+    }
+    .info-panel-para {
+      font-size: 0.92rem; color: #444; line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .info-highlight {
+      background: #fdf5ec;
+      border-left: 3px solid var(--burgundy);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem; color: #555;
+      margin: 1rem 0; line-height: 1.65;
+    }
+    .info-list {
+      list-style: none; padding: 0; margin: 0.75rem 0;
+    }
+    .info-list li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.9rem; color: #444; padding: 0.45rem 0;
+      border-bottom: 1px solid #f3f3f3; line-height: 1.5;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list li span.bullet {
+      color: var(--burgundy); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem;
+    }
+    .info-tag {
+      display: inline-block;
+      background: #ede7f6; color: #5e35b1;
+      font-size: 0.75rem; font-weight: 700;
+      padding: 0.2rem 0.65rem; border-radius: 20px;
+      margin: 0.2rem 0.2rem 0.2rem 0;
+    }
+    .info-tag.green  { background: #e8f5e9; color: #2e7d32; }
+    .info-tag.orange { background: #fff3e0; color: #e65100; }
+    .info-tag.blue   { background: #e3f2fd; color: #1565c0; }
+
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: #333; color: #fff;
+      padding: 0.65rem 1.4rem; border-radius: 25px;
+      font-size: 0.85rem; font-weight: 500;
+      white-space: nowrap; opacity: 0;
+      transition: all 0.3s ease; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  </style>
+</head>
+<body>
+<div class="account-page">
+
+  
+  <div class="account-topbar">
+    <a href="index.html" style="color:var(--cream);font-size:1.3rem;text-decoration:none;">&#8592;</a>
+    <span class="topbar-title">Account</span>
+    <div class="topbar-icons">
+      <a href="index.html" title="Search">🔍</a>
+      <a href="index.html" title="Cart">🛒</a>
+    </div>
+  </div>
+
+  
+  <div class="profile-card" onclick="openPanel('details-panel')">
+    <div class="profile-left">
+      <div class="avatar" id="avatarLetter">U</div>
+      <div class="profile-info">
+        <div class="username" id="displayName">Username</div>
+        <div class="profile-sub" id="displaySub">Tap to view &amp; edit profile ›</div>
+      </div>
+    </div>
+    <span class="chevron">&#8250;</span>
+  </div>
+
+  
+  
+  <div class="acc-group">
+    <div class="acc-group-title">My Payments</div>
+    <div class="acc-row" onclick="openPanel('paylater-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-purple">💳</div>
+        <div>
+          <div class="row-text">Elarisse Pay Later</div>
+          <div class="row-sub">Buy now, pay later</div>
+        </div>
+      </div>
+      <div class="row-right">
+        <span class="row-badge badge-maroon">Discount upto ₹120</span>
+        <span class="row-chevron">›</span>
+      </div>
+    </div>
+    <div class="acc-row" onclick="openPanel('upi-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-blue">🏦</div>
+        <div>
+          <div class="row-text">Bank &amp; UPI Details</div>
+          <div class="row-sub">Manage payment methods</div>
+        </div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+    <div class="acc-row" onclick="openPanel('refund-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-green">↩️</div>
+        <div>
+          <div class="row-text">Payment &amp; Refund</div>
+          <div class="row-sub">Track refunds &amp; history</div>
+        </div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+  </div>
+
+  
+  <div class="acc-group">
+    <div class="acc-group-title">My Details</div>
+    <div class="acc-row" onclick="openPanel('details-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-orange">👤</div>
+        <div>
+          <div class="row-text">Personal Info</div>
+          <div class="row-sub">Name, email, phone, gender</div>
+        </div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+    <div class="acc-row" onclick="openPanel('address-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-teal">📍</div>
+        <div>
+          <div class="row-text">Saved Addresses</div>
+          <div class="row-sub">Street, city, state, pincode</div>
+        </div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+    <div class="acc-row" onclick="openPanel('skin-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-pink">✨</div>
+        <div>
+          <div class="row-text">Skin Profile</div>
+          <div class="row-sub">Type, concerns, allergies</div>
+        </div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+  </div>
+
+  
+  <div class="acc-group">
+    <div class="acc-group-title">Others</div>
+    <div class="acc-row" onclick="openPanel('notif-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-orange">🔔</div>
+        <div><div class="row-text">Notifications</div></div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+    <div class="acc-row" onclick="openPanel('settings-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-blue">⚙️</div>
+        <div><div class="row-text">Settings</div></div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+    <div class="acc-row" onclick="openPanel('about-panel')">
+      <div class="acc-row-left">
+        <div class="row-icon bg-purple">ℹ️</div>
+        <div><div class="row-text">About Elarisse</div></div>
+      </div>
+      <span class="row-chevron">›</span>
+    </div>
+  </div>
+
+  
+  <button class="signout-btn" id="signoutBtn">🚪 &nbsp;Sign Out</button>
+
+</div>
+
+
+<div class="panel-overlay" id="panelOverlay" onclick="closeAllPanels()"></div>
+
+
+<div class="side-panel" id="details-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Personal Info</span>
+  </div>
+  <div class="panel-body">
+    <div id="details-view">
+      <div class="info-row"><div class="info-label">Full Name</div><div class="info-value" id="v-name">—</div></div>
+      <div class="info-row"><div class="info-label">Phone Number</div><div class="info-value" id="v-phone">—</div></div>
+      <div class="info-row"><div class="info-label">Email Address</div><div class="info-value" id="v-email">—</div></div>
+      <div class="info-row"><div class="info-label">Date of Birth</div><div class="info-value" id="v-dob">—</div></div>
+      <div class="info-row"><div class="info-label">Gender</div><div class="info-value" id="v-gender">—</div></div>
+      <br/>
+      <button class="save-btn outline" onclick="showEdit()">✏️ &nbsp;Edit Profile</button>
+    </div>
+    <div id="details-edit" style="display:none;">
+      <div class="edit-group"><label>Full Name</label><input type="text" id="e-name" placeholder="Your full name" /></div>
+      <div class="edit-group"><label>Phone Number</label><input type="tel" id="e-phone" placeholder="+91 XXXXX XXXXX" /></div>
+      <div class="edit-group"><label>Email Address</label><input type="email" id="e-email" placeholder="you@email.com" /></div>
+      <div class="edit-group"><label>Date of Birth</label><input type="date" id="e-dob" /></div>
+      <div class="edit-group">
+        <label>Gender</label>
+        <select id="e-gender">
+          <option value="">Prefer not to say</option>
+          <option value="Female">Female</option>
+          <option value="Male">Male</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <button class="save-btn" onclick="saveDetails()">Save Changes</button>
+      <button class="save-btn secondary" onclick="showView()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="side-panel" id="address-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Saved Addresses</span>
+  </div>
+  <div class="panel-body">
+    <div id="address-view">
+      <div class="info-row"><div class="info-label">Street / House No.</div><div class="info-value" id="v-address">—</div></div>
+      <div class="info-row"><div class="info-label">City</div><div class="info-value" id="v-city">—</div></div>
+      <div class="info-row"><div class="info-label">State</div><div class="info-value" id="v-state">—</div></div>
+      <div class="info-row"><div class="info-label">Pincode</div><div class="info-value" id="v-pin">—</div></div>
+      <br/>
+      <button class="save-btn outline" onclick="showAddressEdit()">✏️ &nbsp;Edit Address</button>
+    </div>
+    <div id="address-edit" style="display:none; margin-top:1rem;">
+      <div class="edit-group"><label>House / Flat / Street</label><input type="text" id="e-address" placeholder="e.g. 42, MG Road" /></div>
+      <div class="edit-group"><label>City</label><input type="text" id="e-city" placeholder="e.g. New Delhi" /></div>
+      <div class="edit-group"><label>State</label><input type="text" id="e-state" placeholder="e.g. Delhi" /></div>
+      <div class="edit-group"><label>Pincode</label><input type="text" id="e-pin" placeholder="e.g. 110024" maxlength="6" /></div>
+      <button class="save-btn" onclick="saveAddress()">Save Address</button>
+      <button class="save-btn secondary" onclick="document.getElementById('address-edit').style.display='none'">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="side-panel" id="skin-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Skin Profile</span>
+  </div>
+  <div class="panel-body">
+    <div class="edit-group">
+      <label>Skin Type</label>
+      <select><option>Combination</option><option>Oily</option><option>Dry</option><option>Normal</option><option>Sensitive</option></select>
+    </div>
+    <div class="edit-group">
+      <label>Skin Tone</label>
+      <select><option>Medium / Wheatish</option><option>Fair</option><option>Dark</option><option>Deep</option></select>
+    </div>
+    <div class="edit-group">
+      <label>Age Range</label>
+      <select><option>18–24</option><option selected>25–30</option><option>31–40</option><option>40+</option></select>
+    </div>
+    <div class="edit-group">
+      <label>Skin Concerns</label>
+      <input type="text" value="Acne, Dark Spots" placeholder="e.g. Acne, Dryness, Dark Spots" />
+    </div>
+    <div class="edit-group">
+      <label>Allergies / Ingredients to Avoid</label>
+      <input type="text" value="Fragrance, Alcohol" placeholder="e.g. Fragrance, Parabens" />
+    </div>
+    <button class="save-btn" onclick="showToast('Skin profile saved!'); closeAllPanels();">Save Skin Profile</button>
+  </div>
+</div>
+
+<div class="side-panel" id="paylater-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Elarisse Pay Later</span>
+  </div>
+  <div class="panel-body">
+    <div class="info-panel-icon">💳</div>
+    <div class="info-panel-title">Shop Now, Pay Later</div>
+    <p class="info-panel-para">
+      Elarisse Pay Later lets you enjoy your favourite skincare products today and pay for them at the end of the month — completely interest-free. It's the easiest way to build your skincare routine without worrying about your wallet right now.
+    </p>
+    <div class="info-highlight">
+      🎉 New users get a flat <strong>discount of up to ₹120</strong> on their first Elarisse Pay Later order. Simply select "Pay Later" at checkout and the discount is applied automatically.
+    </div>
+    <p class="info-panel-para">How it works:</p>
+    <ul class="info-list">
+      <li><span class="bullet">①</span> Add products to cart and choose "Elarisse Pay Later" at checkout.</li>
+      <li><span class="bullet">②</span> Your order is confirmed instantly — no upfront payment needed.</li>
+      <li><span class="bullet">③</span> Pay your full balance anytime before the due date via UPI, net banking, or card.</li>
+      <li><span class="bullet">④</span> No hidden charges, no interest — ever.</li>
+    </ul>
+    <div style="margin-top:1rem;">
+      <span class="info-tag green">0% Interest</span>
+      <span class="info-tag orange">Instant Approval</span>
+      <span class="info-tag blue">Secure &amp; Safe</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="side-panel" id="upi-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Bank &amp; UPI Details</span>
+  </div>
+  <div class="panel-body">
+    <div class="info-panel-icon">🏦</div>
+    <div class="info-panel-title">Your Payment Methods</div>
+    <p class="info-panel-para">
+      Save your bank account or UPI ID here so that refunds and cashbacks are credited to the right place instantly. All your payment details are encrypted and stored securely — we never share them with any third party.
+    </p>
+    <div class="info-highlight">
+      🔒 Elarisse uses bank-grade 256-bit SSL encryption to protect all your financial information. Your details are safe with us.
+    </div>
+    <p class="info-panel-para">What you can save here:</p>
+    <ul class="info-list">
+      <li><span class="bullet">→</span> UPI ID (e.g. yourname@upi) for instant refunds.</li>
+      <li><span class="bullet">→</span> Bank account number &amp; IFSC code for NEFT/IMPS transfers.</li>
+      <li><span class="bullet">→</span> Multiple accounts — set one as primary for refunds.</li>
+    </ul>
+    <p class="info-panel-para" style="margin-top:0.75rem; font-size:0.85rem; color:#888;">
+      Note: We do not store credit or debit card numbers on our servers. Cards are tokenised through your bank for one-click checkout.
+    </p>
+  </div>
+</div>
+
+
+<div class="side-panel" id="refund-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Payment &amp; Refund</span>
+  </div>
+  <div class="panel-body">
+    <div class="info-panel-icon">↩️</div>
+    <div class="info-panel-title">Refund Policy</div>
+    <p class="info-panel-para">
+      At Elarisse, we want you to love every product you receive. If something isn't right — whether it's a damaged item, wrong product, or simply not what you expected — we've got a simple, hassle-free refund process.
+    </p>
+    <p class="info-panel-para">Refund timelines:</p>
+    <ul class="info-list">
+      <li><span class="bullet">→</span> <strong>UPI / Net Banking:</strong> Refund within 3–5 business days.</li>
+      <li><span class="bullet">→</span> <strong>Credit / Debit Card:</strong> Refund within 5–7 business days.</li>
+      <li><span class="bullet">→</span> <strong>Elarisse Pay Later:</strong> Balance adjusted within 24 hours.</li>
+      <li><span class="bullet">→</span> <strong>Elarisse Wallet:</strong> Instant credit to your wallet.</li>
+    </ul>
+    <div class="info-highlight">
+      📦 To raise a refund, go to <strong>My Orders</strong> → select the item → tap <em>Return / Refund</em>. Our team reviews requests within 24 hours.
+    </div>
+    <p class="info-panel-para" style="font-size:0.85rem;color:#888;">
+      Opened or used products are eligible for refund only if they are defective or caused an adverse skin reaction. Please contact support with photos for such cases.
+    </p>
+  </div>
+</div>
+
+
+<div class="side-panel" id="notif-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Notifications</span>
+  </div>
+  <div class="panel-body">
+    <div class="info-panel-icon">🔔</div>
+    <div class="info-panel-title">Stay in the Loop</div>
+    <p class="info-panel-para">
+      We send you notifications only for things that matter — your order updates, exclusive offers, restocks of your favourite products, and skincare tips personalised to your skin profile.
+    </p>
+    <p class="info-panel-para">Types of notifications we send:</p>
+        <ul class="info-list">
+            <li><span class="bullet">📦</span> Order confirmed, shipped, and delivered alerts.</li>
+            <li><span class="bullet">💰</span> Refund processed &amp; payment confirmation.</li>
+            <li><span class="bullet">✨</span> Flash sales, exclusive member discounts &amp; new arrivals.</li>
+            <li><span class="bullet">🌿</span> Weekly personalised skincare tips based on your skin profile.</li>
+            <li><span class="bullet">❤️</span> Price drop alerts for products in your Wishlist.</li>
+        </ul>
+    <div class="info-highlight">
+      💡 You can manage which notifications you receive from your device's app settings. We promise — no spam, ever.
+    </div>
+  </div>
+</div>
+
+<div class="side-panel" id="settings-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">Settings</span>
+  </div>
+  <div class="panel-body">
+    <div class="info-panel-icon">⚙️</div>
+    <div class="info-panel-title">App Preferences</div>
+    <p class="info-panel-para">
+      Customise your Elarisse experience. From language and currency to privacy controls and data preferences — all your settings are designed to put you in full control.
+    </p>
+    <ul class="info-list">
+      <li><span class="bullet">🌐</span> <strong>Language:</strong> Choose from English, Hindi, Tamil, Telugu &amp; more.</li>
+      <li><span class="bullet">🔒</span> <strong>Privacy:</strong> Control what data Elarisse can use to personalise your experience.</li>
+      <li><span class="bullet">🎨</span> <strong>Theme:</strong> Switch between Light and Dark mode.</li>
+      <li><span class="bullet">📍</span> <strong>Location:</strong> Allow location access for faster delivery estimates.</li>
+      <li><span class="bullet">🗑️</span> <strong>Delete Account:</strong> Permanently remove your account and all associated data.</li>
+    </ul>
+    <div class="info-highlight">
+      ⚠️ Deleting your account is permanent and cannot be undone. All order history, saved addresses, and wishlist items will be erased. Please contact support before proceeding.
+    </div>
+  </div>
+</div>
+
+
+<div class="side-panel" id="about-panel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeAllPanels()">&#8592;</button>
+    <span class="panel-title">About Elarisse</span>
+  </div>
+  <div class="panel-body">
+    <div class="info-panel-icon">🌸</div>
+    <div class="info-panel-title">Our Story</div>
+    <p class="info-panel-para">
+      Elarisse was born from a simple belief — that great skincare should be accessible, honest, and kind to your skin. Founded by a group of skincare enthusiasts, we carefully curate every product on our platform to ensure it meets the highest standards of quality, safety, and effectiveness.
+    </p>
+    <div class="info-highlight">
+      ✨ <em>"Beauty is not about perfection. It's about feeling comfortable and confident in your own skin."</em><br/>
+      <span style="font-size:0.8rem;color:#888;margin-top:0.3rem;display:block;">— The Elarisse Team</span>
+    </div>
+    <p class="info-panel-para">What makes us different:</p>
+    <ul class="info-list">
+      <li><span class="bullet">🌿</span> All products are dermatologist-reviewed and cruelty-free.</li>
+      <li><span class="bullet">🔬</span> We stock science-backed formulations — no gimmicks.</li>
+      <li><span class="bullet">♻️</span> Committed to sustainable &amp; eco-friendly packaging.</li>
+      <li><span class="bullet">💬</span> Real customer reviews — unfiltered and verified.</li>
+    </ul>
+    <p class="info-panel-para" style="font-size:0.82rem;color:#aaa;margin-top:1rem;text-align:center;">
+      Elarisse v1.0.0 &nbsp;·&nbsp; © 2026 Elarisse. All rights reserved.<br/>
+      Made with ❤️ for skincare lovers.
+    </p>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Elarisse</h3>
+        <p>Luxury skincare for the modern woman.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="products.html">All Products</a>
+        <a href="products.html?category=face-wash">Face Wash</a>
+        <a href="products.html?category=serum">Serums</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Elarisse. All rights reserved.</p>
+  </footer>
+
+<script>
+  
+  function loadUser() {
+    const raw = localStorage.getItem('elarisse_user');
+    const user = raw ? JSON.parse(raw) : {};
+    const name  = user.name  || (user.email ? user.email.split('@')[0] : 'Guest');
+    const phone = user.phone || '';
+    const email = user.email || '';
+
+    document.getElementById('avatarLetter').textContent = name[0].toUpperCase();
+    document.getElementById('displayName').textContent  = name;
+    document.getElementById('displaySub').textContent   = phone || 'Tap to view & edit profile ›';
+
+    document.getElementById('v-name').textContent   = name;
+    document.getElementById('v-phone').textContent  = phone || 'Not added';
+    document.getElementById('v-email').textContent  = email || 'Not added';
+    document.getElementById('v-dob').textContent    = user.dob    || 'Not added';
+    document.getElementById('v-gender').textContent = user.gender || 'Not added';
+
+    document.getElementById('v-address').textContent = user.address || 'Not added';
+    document.getElementById('v-city').textContent    = user.city    || 'Not added';
+    document.getElementById('v-state').textContent   = user.state   || 'Not added';
+    document.getElementById('v-pin').textContent     = user.pin     || 'Not added';
+
+    document.getElementById('e-name').value  = name !== 'Guest' ? name : '';
+    document.getElementById('e-phone').value = phone;
+    document.getElementById('e-email').value = email;
+    document.getElementById('e-dob').value   = user.dob    || '';
+    document.getElementById('e-gender').value = user.gender || '';
+    document.getElementById('e-address').value = user.address || '';
+    document.getElementById('e-city').value    = user.city    || '';
+    document.getElementById('e-state').value   = user.state   || '';
+    document.getElementById('e-pin').value     = user.pin     || '';
+  }
+
+  function openPanel(id) {
+    document.getElementById('panelOverlay').classList.add('open');
+    document.getElementById(id).classList.add('open');
+  }
+  function closeAllPanels() {
+    document.getElementById('panelOverlay').classList.remove('open');
+    document.querySelectorAll('.side-panel').forEach(p => p.classList.remove('open'));
+  }
+
+  function showEdit() {
+    document.getElementById('details-view').style.display = 'none';
+    document.getElementById('details-edit').style.display = 'block';
+  }
+  function showView() {
+    document.getElementById('details-view').style.display = 'block';
+    document.getElementById('details-edit').style.display = 'none';
+  }
+  function showAddressEdit() {
+    document.getElementById('address-edit').style.display = 'block';
+  }
+
+  function saveDetails() {
+    const user = JSON.parse(localStorage.getItem('elarisse_user') || '{}');
+    user.name   = document.getElementById('e-name').value.trim()  || user.name;
+    user.phone  = document.getElementById('e-phone').value.trim();
+    user.email  = document.getElementById('e-email').value.trim();
+    user.dob    = document.getElementById('e-dob').value;
+    user.gender = document.getElementById('e-gender').value;
+    localStorage.setItem('elarisse_user', JSON.stringify(user));
+    loadUser();
+    showView();
+    showToast('✓ Profile saved!');
+  }
+
+  function saveAddress() {
+    const user = JSON.parse(localStorage.getItem('elarisse_user') || '{}');
+    user.address = document.getElementById('e-address').value.trim();
+    user.city    = document.getElementById('e-city').value.trim();
+    user.state   = document.getElementById('e-state').value.trim();
+    user.pin     = document.getElementById('e-pin').value.trim();
+    localStorage.setItem('elarisse_user', JSON.stringify(user));
+    loadUser();
+    document.getElementById('address-edit').style.display = 'none';
+    showToast('✓ Address saved!');
+  }
+
+  document.getElementById('signoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('elarisse_user');
+    showToast('Signed out — redirecting…');
+    setTimeout(() => window.location.href = 'login.html', 1400);
+  });
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    loadUser();
+</script>
+</body>
+</html>

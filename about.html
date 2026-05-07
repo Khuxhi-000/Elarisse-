@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Elarisse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-circle"><span class="logo-letter">E</span><span class="logo-text">ELARISSE</span></div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link active">About Us</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+        <li class="dropdown">
+          <a href="#" class="nav-link">Shop By ▾</a>
+          <div class="dropdown-menu">
+            <div class="dropdown-col">
+              <h4>Skin Type</h4>
+              <a href="products.html?skinType=oily">Oily Skin</a>
+              <a href="products.html?skinType=dry">Dry Skin</a>
+              <a href="products.html?skinType=combination">Combination Skin</a>
+              <a href="products.html?skinType=normal">Normal Skin</a>
+            </div>
+            <div class="dropdown-col">
+              <h4>Product Type</h4>
+              <a href="products.html?category=face-wash">Face Washes</a>
+              <a href="products.html?category=sunscreen">Sunscreens</a>
+              <a href="products.html?category=mask">Face Masks</a>
+              <a href="products.html?category=serum">Serums</a>
+              <a></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="account.html" class="icon-btn" aria-label="My Account">👤</a>
+        <button class="icon-btn cart-btn" id="cartBtn">🛒 <span class="cart-count" id="cartCount">0</span></button>
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+      <button class="btn-primary" onclick="goToPayment()">Buy Now</button>
+    </div>
+  </aside>
+
+  <section class="about-page">
+    <h1 class="section-title">About Elarisse</h1>
+    <div class="about-content">
+      <p>At Elarisse, we believe skincare is a ritual of self-love. Founded with a passion for natural beauty, we curate premium products from the world's most trusted brands.</p>
+      <p>Every product in our collection is chosen for its quality, efficacy, and the joy it brings to your daily routine.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><h3>🌿 Natural</h3><p>Plant-powered formulas</p></div>
+      <div class="value-card"><h3>✨ Premium</h3><p>Hand-picked brands</p></div>
+      <div class="value-card"><h3>💖 Crafted</h3><p>Made with love</p></div>
+    </div>
+  </section>
+
+
+
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
